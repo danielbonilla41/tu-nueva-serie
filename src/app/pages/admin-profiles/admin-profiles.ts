@@ -212,10 +212,7 @@ export class AdminProfilesComponent implements OnInit {
     const profileName = this.selectedProfile()?.name;
     const pin = this.selectedProfile()?.pin || 'Sin PIN';
     const platform = this.platformName() ? this.platformName().toUpperCase() : 'STREAMING';
-
     const title = sold ? 'Se han Actualizado los datos de acceso' : '¡Gracias por tu compra en www.tunuevaserie.com!';
-
-
     const textToCopy = `🍿 🎉 *${title}*
   
 ✨ * DATOS DE ACCESO - ${platform}*
