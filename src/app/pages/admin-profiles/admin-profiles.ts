@@ -212,23 +212,31 @@ export class AdminProfilesComponent implements OnInit {
     const profileName = this.selectedProfile()?.name;
     const pin = this.selectedProfile()?.pin || 'Sin PIN';
     const platform = this.platformName() ? this.platformName().toUpperCase() : 'STREAMING';
-    const title = sold ? 'Se han Actualizado los datos de acceso' : '¡Gracias por tu compra en www.tunuevaserie.com!';
-    const textToCopy = `🍿 🎉 *${title}*
-  
-✨ * DATOS DE ACCESO - ${platform}*
-────────────────────────
-📧 * Correo:* \`${email}\`
-🔑 *Clave:* \`${password}\`
-👤 *Perfil:* ${profileName}
-🔢 *PIN:* ${pin}
-────────────────────────
 
-📌 *REGLAS DE USO IMPORTANTES:*
+    const title = sold ? '¡Hola! Se han Actualizado los datos' : '¡Gracias por tu compra en www.tunuevaserie.com!';
+
+    // Si es actualización por mantenimiento (sold = true), omitimos las reglas y ponemos el mensaje de disculpa.
+    // Si es venta nueva, mostramos las reglas completas.
+    const contentBody = sold
+      ? `⚠️ _Esto hace parte del mantenimiento periódico para garantizar la estabilidad del servicio. Gracias por su comprensión._`
+      : `📌 *REGLAS DE USO IMPORTANTES:*
 ⚠️ Uso exclusivo en *1 solo dispositivo* a la vez.
 🚫 Prohibido modificar el perfil (nombre, imagen o PIN).
 🚫 Prohibido cambiar los datos generales de la cuenta.
 
 🔍 _Cualquier infracción detectada causará la suspensión del servicio sin previo aviso y sin derecho a reembolso._`;
+
+    const textToCopy = `🔄 *${title} 🍿*
+  
+✨ *DATOS DE ACCESO - ${platform}*
+────────────────────────
+📧 *Correo:* \`${email}\`
+🔑 *Clave:* \`${password}\`
+👤 *Perfil:* ${profileName}
+🔢 *PIN:* ${pin}
+────────────────────────
+
+${contentBody}`;
 
     navigator.clipboard.writeText(textToCopy).then(() => {
       console.log('Datos de acceso copiados.');
